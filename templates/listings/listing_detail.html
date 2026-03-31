@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ listing.title }} | SkillSwap{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <p class="tag">{{ listing.get_category_display }}</p>
+    <h1>{{ listing.title }}</h1>
+    <p class="muted">Published by {{ listing.tutor.username }} on {{ listing.created_at|date:"M d, Y" }}</p>
+    <p>{{ listing.description }}</p>
+    <p><strong>Availability:</strong> {{ listing.availability }}</p>
+
+    {% if user == listing.tutor %}
+        <div class="action-row">
+            <a class="primary-button" href="{% url 'listing_edit' listing.pk %}">Edit</a>
+            <a class="secondary-button" href="{% url 'listing_delete' listing.pk %}">Delete</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
