@@ -1,6 +1,25 @@
 # Working Software Demo
 
-## Run the Application
+## Demo Objective
+
+Demonstrate that the Sprint 1 implementation satisfies the core foundation scope:
+
+- user registration
+- user login and logout
+- profile viewing and editing
+- OTP-based password reset
+- listing creation and viewing
+- basic listing management
+- admin access
+
+## Demo Artifacts Included
+
+| Artifact | Purpose |
+| --- | --- |
+| `demo_auth_and_profile.mov` | Demonstrates authentication, profile flow, and password reset behavior |
+| `demo_listings_and_admin.mov` | Demonstrates listings workflow and admin-side access |
+
+## Local Run Procedure
 
 ```bash
 source .venv/bin/activate
@@ -10,35 +29,37 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Open:
+Application URL:
 
 http://127.0.0.1:8000/
 
-## Demo Flow
+## Demo Execution Steps
 
-1. Open the homepage and show the listings feed.
-2. Register a new user account from `/accounts/register/`.
-3. Log in with the created account.
-4. Open the profile page and show profile details.
-5. Edit the profile and save changes.
-6. Create a new skill listing.
-7. Return to the listings page and show the new listing in the feed.
-8. Open the listing detail page and show edit/delete access for the owner.
-9. Show forgot password flow from `/accounts/forgot-password/`.
-10. Use the OTP displayed in the system message and reset the password.
-11. Log in again with the new password.
-12. Open `/admin/` with the superuser and show admin-level management.
+| Step | Action | Expected Outcome |
+| --- | --- | --- |
+| 1 | Open the homepage | Listings feed loads successfully |
+| 2 | Register a new user at `/accounts/register/` | New account is created successfully |
+| 3 | Log in with the registered user | User session starts successfully |
+| 4 | Open `/accounts/profile/` | Profile data is visible |
+| 5 | Edit profile information and save | Updated profile details are shown |
+| 6 | Open listing creation page and create a new listing | Listing is saved and linked to the logged-in tutor |
+| 7 | Return to the listings page | Newly created listing appears in the feed |
+| 8 | Open listing detail page | Listing details and owner actions are visible |
+| 9 | Start forgot password flow from `/accounts/forgot-password/` | OTP request page loads successfully |
+| 10 | Use OTP shown by the development flow and reset password | Password changes successfully |
+| 11 | Log in again with the new password | Updated credentials work correctly |
+| 12 | Open `/admin/` using superuser credentials | Admin dashboard becomes accessible |
 
-## Sprint 1 Implemented Features
+## Sprint 1 Features Demonstrated
 
-- Registration
-- Login/logout
-- Profile view and edit
-- OTP-based password reset for development demo
-- Listing create/view/edit/delete
-- Listing search and category filtering
-- Admin support through Django admin
+- registration
+- login/logout
+- profile view/edit
+- OTP-based password reset
+- listing create/view/edit/delete
+- listing search and category filtering
+- Django admin management support
 
-## Demo Note
+## Environment Note
 
-Sprint 1 was verified locally with SQLite. The settings are prepared for MySQL, but a MySQL server/client was not available in the workspace during local execution.
+Sprint 1 was verified locally with SQLite during development and testing. The project configuration remains MySQL-ready through environment settings, but MySQL execution was not available in the current workspace environment.
