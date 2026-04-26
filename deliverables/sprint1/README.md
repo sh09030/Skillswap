@@ -9,7 +9,7 @@ This folder contains the Sprint 1 execution artifacts prepared for submission.
 | 1 | `01_sprint_backlog.md` | Defines sprint goal, backlog items, ownership, estimates, and acceptance criteria |
 | 2 | `02_trello_board.md` | Documents Trello workflow, board link, and Sprint 1 task tracking |
 | 3 | `03_daily_scrum_meetings.md` | Records daily scrum meetings, participant updates, and blockers |
-| 4 | `04_test_cases.md` | Defines automated and manual Sprint 1 test cases |
+| 4 | `Sprint1_Test_Cases.xlsx` | Authoritative Sprint 1 test-case sheet in the course template format with 110 cases |
 | 5 | `05_test_results.md` | Records executed test results and outcome summary |
 | 6 | `06_git_repo_link.md` | Provides repository reference for the project codebase |
 | 7 | `07_working_software_demo.md` | Describes demo procedure and included demo evidence |

@@ -76,6 +76,15 @@ p {
     flex-wrap: wrap;
 }
 
+.stack-list {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.action-row form {
+    margin: 0;
+}
+
 .nav-button,
 .primary-button,
 .secondary-button {

@@ -141,35 +141,42 @@ Build the base system with authentication and listings so users can register, ma
 
 ## 4. Test Cases
 
-### Traceability to Sprint Requirements
+The authoritative Sprint 1 test-case artifact is the spreadsheet:
 
-| Requirement / User Story | Covered By |
-| --- | --- |
-| US-1 User Registration | TC-001 |
-| US-2 User Login / Logout | MTC-001, MTC-002 |
-| US-3 Profile Management and OTP Reset | TC-002, MTC-003 |
-| US-4 Create / Manage Listings | TC-004, MTC-004, MTC-005 |
-| US-5 View Listings | TC-003, MTC-006 |
+`deliverables/sprint1/Sprint1_Test_Cases.xlsx`
 
-### Automated Test Cases
+This file follows the course template format exactly and records Sprint 1 cases using these columns:
 
-| Test Case ID | Type | Related Requirement | Precondition | Test Steps | Expected Result | Source |
-| --- | --- | --- | --- | --- | --- | --- |
-| TC-001 | Automated | US-1 | System is running and registration route is available | Submit valid registration form data | User account is created and user is redirected to the listings page | accounts/tests.py |
-| TC-002 | Automated | US-3 | Existing user has requested or been assigned a valid OTP | Submit valid email, OTP, and matching new password | Password is updated and user is redirected to login page | accounts/tests.py |
-| TC-003 | Automated | US-5 | Listings page route is available | Open listings page | Page loads successfully with HTTP 200 response | listings/tests.py |
-| TC-004 | Automated | US-4 | Authenticated user session exists | Submit valid listing creation form data | Listing is stored and linked to the authenticated tutor | listings/tests.py |
+- Test Case No
+- Requirement No.
+- Feature Name
+- Scenario / Description
+- Positive / Negative
+- Pre-Condition
+- Steps
+- Test Data
+- Expected Output
+- Actual Output
+- Pass / Fail
 
-### Manual Test Cases
+Coverage summary:
 
-| Test Case ID | Type | Related Requirement | Precondition | Test Steps | Expected Result |
-| --- | --- | --- | --- | --- | --- |
-| MTC-001 | Manual | US-2 | Registered user exists | Open login page, enter valid credentials, submit form | User is authenticated and redirected into the application |
-| MTC-002 | Manual | US-2 | User is logged in | Click logout action | User session ends and protected actions require login again |
-| MTC-003 | Manual | US-3 | Logged-in user exists | Open profile edit page, change profile data, save | Updated profile information appears on profile page |
-| MTC-004 | Manual | US-4 | Logged-in tutor owns an existing listing | Open listing edit page, change listing fields, save | Listing updates are persisted and displayed correctly |
-| MTC-005 | Manual | US-4 | Logged-in tutor owns an existing listing | Open delete page and confirm deletion | Listing is removed from the system and no longer appears in the feed |
-| MTC-006 | Manual | US-5 | At least one listing exists in the system | Open listings page and apply search/category filter | Matching listings are shown and non-matching listings are excluded |
+- Total test cases designed: 110
+- Executed automated cases: 4
+- Additional manual and edge-case scenarios: 106
+
+Included Sprint 1 spreadsheet cases cover:
+
+- registration
+- login
+- logout
+- profile management
+- forgot password with OTP
+- create listing
+- edit/delete listing
+- view listings
+
+The spreadsheet includes positive, negative, boundary, validation, authorization, and workflow edge-case scenarios. Cases not executed during Sprint 1 verification are marked as `Pending execution` / `Not Run`.
 
 ## 5. Test Results
 
@@ -179,6 +186,8 @@ Build the base system with authentication and listings so users can register, ma
 - Executed By: Faraz
 - Sprint Covered: Sprint 1 - Core Foundation
 - Execution Type: Automated verification with supporting manual demo validation
+- Total test cases designed for Sprint 1: 110
+- Automated test cases executed in code: 4
 
 ### Test Environment
 

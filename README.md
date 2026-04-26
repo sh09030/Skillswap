@@ -1,12 +1,17 @@
-# SkillSwap Sprint 1
+# SkillSwap
 
-Sprint 1 foundation for the SkillSwap peer-to-peer skill exchange platform.
+SkillSwap is a peer-to-peer skill exchange platform built with Django.
 
 ## Included
 
 - Custom user model with registration, login/logout, profile editing, and OTP-based password reset
 - Skill listing create, read, update, and delete flows
 - Search and category filtering for listings
+- Booking requests with tutor accept/reject, cancellation, completion, and booking history
+- Messaging between learners and tutors after a booking is accepted
+- Learner reviews for completed sessions
+- Skill request board with tutor applications and automatic booking creation after acceptance
+- Dashboard for bookings, posted skill requests, and applications
 - MySQL-ready configuration with SQLite fallback for local development
 
 ## Run locally

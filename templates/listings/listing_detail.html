@@ -15,6 +15,12 @@
             <a class="primary-button" href="{% url 'listing_edit' listing.pk %}">Edit</a>
             <a class="secondary-button" href="{% url 'listing_delete' listing.pk %}">Delete</a>
         </div>
+    {% elif user.is_authenticated %}
+        <div class="action-row">
+            <a class="primary-button" href="{% url 'booking_create' listing.pk %}">Request Session</a>
+        </div>
+    {% else %}
+        <a class="primary-button" href="{% url 'login' %}?next={% url 'booking_create' listing.pk %}">Login to Request Session</a>
     {% endif %}
 </section>
 {% endblock %}
