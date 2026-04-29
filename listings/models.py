@@ -20,6 +20,7 @@ class Listing(models.Model):
     category = models.CharField(max_length=30, choices=CATEGORY_CHOICES)
     description = models.TextField()
     availability = models.CharField(max_length=150)
+    is_public = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

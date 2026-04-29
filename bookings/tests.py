@@ -54,6 +54,43 @@ class Sprint2WorkflowTests(TestCase):
         self.assertEqual(booking.tutor, self.tutor)
         self.assertEqual(booking.status, Booking.STATUS_PENDING)
 
+    def test_active_booking_prevents_duplicate_request(self):
+        booking = self._create_booking(status=Booking.STATUS_ACCEPTED)
+        self.client.login(username="learner", password=self.password)
+        requested_time = timezone.now() + timedelta(days=2)
+
+        response = self.client.post(
+            reverse("booking_create", args=[self.listing.pk]),
+            {
+                "requested_time": requested_time.strftime("%Y-%m-%dT%H:%M"),
+                "message": "Trying to book the same listing twice.",
+            },
+        )
+
+        self.assertRedirects(response, reverse("booking_detail", args=[booking.pk]))
+        self.assertEqual(Booking.objects.count(), 1)
+
+        response = self.client.get(reverse("listing_detail", args=[self.listing.pk]))
+        self.assertContains(response, "View Booking")
+        self.assertNotContains(response, "Request Session")
+
+    def test_private_listing_cannot_be_browsed_or_booked(self):
+        private_listing = Listing.objects.create(
+            tutor=self.tutor,
+            title="Private Figma Match",
+            category="design",
+            description="Internal listing for a fulfilled request.",
+            availability="Monday",
+            is_public=False,
+        )
+        self.client.login(username="learner", password=self.password)
+
+        detail_response = self.client.get(reverse("listing_detail", args=[private_listing.pk]))
+        booking_response = self.client.get(reverse("booking_create", args=[private_listing.pk]))
+
+        self.assertEqual(detail_response.status_code, 404)
+        self.assertEqual(booking_response.status_code, 404)
+
     def test_tutor_can_accept_booking_and_messages_open(self):
         booking = self._create_booking(status=Booking.STATUS_PENDING)
         self.client.login(username="tutor", password=self.password)
@@ -113,6 +150,13 @@ class Sprint2WorkflowTests(TestCase):
         self.assertEqual(application.status, SkillRequestApplication.STATUS_ACCEPTED)
         self.assertEqual(skill_request.status, SkillRequest.STATUS_FULFILLED)
         self.assertEqual(booking.status, Booking.STATUS_ACCEPTED)
+        self.assertFalse(booking.listing.is_public)
+
+        listing_response = self.client.get(reverse("listing_list"))
+        self.assertNotContains(listing_response, booking.listing.title)
+
+        detail_response = self.client.get(reverse("listing_detail", args=[booking.listing.pk]))
+        self.assertEqual(detail_response.status_code, 404)
 
     def test_tutor_cannot_apply_to_own_skill_request(self):
         skill_request = SkillRequest.objects.create(

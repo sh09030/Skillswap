@@ -17,7 +17,12 @@
         </div>
     {% elif user.is_authenticated %}
         <div class="action-row">
-            <a class="primary-button" href="{% url 'booking_create' listing.pk %}">Request Session</a>
+            {% if existing_booking %}
+                <a class="primary-button" href="{% url 'booking_detail' existing_booking.pk %}">View Booking</a>
+                <p class="muted">You already have a {{ existing_booking.get_status_display|lower }} booking for this listing.</p>
+            {% else %}
+                <a class="primary-button" href="{% url 'booking_create' listing.pk %}">Request Session</a>
+            {% endif %}
         </div>
     {% else %}
         <a class="primary-button" href="{% url 'login' %}?next={% url 'booking_create' listing.pk %}">Login to Request Session</a>

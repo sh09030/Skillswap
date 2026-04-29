@@ -20,6 +20,7 @@ class Booking(models.Model):
         (STATUS_COMPLETED, "Completed"),
         (STATUS_CANCELLED, "Cancelled"),
     ]
+    ACTIVE_STATUSES = (STATUS_PENDING, STATUS_ACCEPTED)
 
     listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name="bookings")
     learner = models.ForeignKey(

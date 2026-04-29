@@ -37,10 +37,18 @@ def dashboard_view(request):
 
 @login_required
 def booking_create_view(request, pk):
-    listing = get_object_or_404(Listing, pk=pk)
+    listing = get_object_or_404(Listing, pk=pk, is_public=True)
     if listing.tutor == request.user:
         messages.warning(request, "You cannot book your own listing.")
         return redirect(listing)
+    existing_booking = Booking.objects.filter(
+        listing=listing,
+        learner=request.user,
+        status__in=Booking.ACTIVE_STATUSES,
+    ).first()
+    if existing_booking:
+        messages.warning(request, "You already have an active booking for this listing.")
+        return redirect(existing_booking)
 
     form = BookingRequestForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
@@ -233,14 +241,13 @@ def skill_request_application_accept_view(request, pk):
     )
     skill_request = application.skill_request
 
-    listing, _ = Listing.objects.get_or_create(
+    listing = Listing.objects.create(
         tutor=application.tutor,
         title=skill_request.title,
-        defaults={
-            "category": skill_request.category,
-            "description": skill_request.description,
-            "availability": skill_request.availability,
-        },
+        category=skill_request.category,
+        description=skill_request.description,
+        availability=skill_request.availability,
+        is_public=False,
     )
     booking = Booking.objects.create(
         listing=listing,
